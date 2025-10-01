@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}대시보드 - AI Shopping{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+            <h1 class="display-4">
+                <i class="fas fa-tachometer-alt me-3"></i>대시보드
+            </h1>
+            <p class="lead">안녕하세요, <strong>{{ user.username }}</strong>님! AI Shopping에 오신 것을 환영합니다.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-user fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">프로필 정보</h5>
+                <p class="card-text">
+                    <strong>사용자명:</strong> {{ user.username }}<br>
+                    <strong>이름:</strong> {{ user.name }}<br>
+                    {% if user.age %}
+                    <strong>나이:</strong> {{ user.age }}<br>
+                    {% endif %}
+                    {% if user.gender %}
+                    <strong>성별:</strong> {{ user.get_gender_display }}<br>
+                    {% endif %}
+                    {% if user.phone %}
+                    <strong>전화번호:</strong> {{ user.phone }}<br>
+                    {% endif %}
+                    <strong>신뢰도 점수:</strong> {{ user.trust_score }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-shopping-cart fa-3x text-success mb-3"></i>
+                <h5 class="card-title">쇼핑 기능</h5>
+                <p class="card-text">AI 기반 쇼핑 추천 시스템을 이용해보세요.</p>
+                <button class="btn btn-success" disabled>
+                    <i class="fas fa-robot me-2"></i>AI 쇼핑 시작
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                <h5 class="card-title">활동 통계</h5>
+                <p class="card-text">
+                    <strong>가입일:</strong> {{ user.date_joined|date:"Y년 m월 d일" }}<br>
+                    <strong>마지막 로그인:</strong> {{ user.last_login|date:"Y년 m월 d일 H:i" }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>시스템 정보
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>계정 상태</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>활성 계정</li>
+                            <li><i class="fas fa-check text-success me-2"></i>이메일 인증 완료</li>
+                            <li><i class="fas fa-shield-alt text-primary me-2"></i>보안 설정</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>다음 단계</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-arrow-right text-primary me-2"></i>AI 쇼핑 추천 받기</li>
+                            <li><i class="fas fa-arrow-right text-primary me-2"></i>관심 상품 설정</li>
+                            <li><i class="fas fa-arrow-right text-primary me-2"></i>개인화된 쇼핑 경험</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
